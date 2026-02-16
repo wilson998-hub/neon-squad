@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON COMMAND v2.1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+        
+        body {
+            background-color: #050505;
+            color: #00ff41;
+            font-family: 'Share Tech Mono', monospace;
+            overflow: hidden;
+        }
+
+        .neon-text {
+            text-shadow: 0 0 5px #00ff41, 0 0 10px #00ff41;
+        }
+
+        .neon-border {
+            box-shadow: 0 0 5px #00ff41, inset 0 0 5px #00ff41;
+            border: 1px solid #00ff41;
+        }
+
+        .neon-pink-text {
+            color: #ff00ff;
+            text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff;
+        }
+        
+        .neon-pink-border {
+            box-shadow: 0 0 5px #ff00ff, inset 0 0 5px #ff00ff;
+            border: 1px solid #ff00ff;
+        }
+
+        .glass-panel {
+            background: rgba(0, 20, 0, 0.7);
+            backdrop-filter: blur(4px);
+        }
+
+        .scrolling-text {
+            height: 100%;
+            overflow-y: hidden;
+            position: relative;
+        }
+        
+        .code-rain {
+            color: #0f0;
+            opacity: 0.7;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen p-4 flex flex-col gap-4">
+
+    <!-- Top Bar -->
+    <div class="flex justify-between items-center neon-border p-2 bg-black">
+        <div class="text-xl font-bold tracking-widest neon-text">• NEON COMMAND <span class="text-xs opacity-50">v2.1</span></div>
+        <div class="flex gap-4 text-xs">
+            <span class="text-green-500">UPLINK ACTIVE</span>
+            <span class="text-yellow-500">THREAT MODERATE</span>
+            <span class="text-blue-400">AGENTS 6/6</span>
+            <span class="neon-pink-text">MISSIONS 0 ACTIVE</span>
+        </div>
+        <div class="text-xs neon-text" id="clock">SYSTEM TIME: --:--:--</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex flex-1 gap-4 overflow-hidden">
+        
+        <!-- Left Column: Agents Monitor -->
+        <div class="w-1/4 flex flex-col gap-2 neon-border p-2 glass-panel">
+            <h2 class="text-sm neon-text mb-2 border-b border-green-900 pb-1">AGENTS MONITOR</h2>
+            
+            <div class="flex flex-col gap-3 overflow-y-auto pr-1">
+                <!-- Professor -->
+                <div class="bg-black/50 p-2 border-l-2 border-green-500">
+                    <div class="flex justify-between text-xs">
+                        <span class="font-bold">Professor (Me)</span>
+                        <span class="text-green-400">● ACTIVE</span>
+                    </div>
+                    <div class="text-[10px] opacity-50 mt-1">TOTAL TOKENS: 1,142,800</div>
+                </div>
+
+                <!-- Berlin -->
+                <div class="bg-black/50 p-2 border-l-2 border-blue-500 opacity-60">
+                    <div class="flex justify-between text-xs">
+                        <span class="font-bold">Berlin (Architect)</span>
+                        <span class="text-blue-400">● IDLE</span>
+                    </div>
+                    <div class="text-[10px] opacity-50 mt-1">TOTAL TOKENS: 403,096</div>
+                </div>
+
+                <!-- Tokyo -->
+                <div class="bg-black/50 p-2 border-l-2 border-red-500 opacity-60">
+                    <div class="flex justify-between text-xs">
+                        <span class="font-bold">Tokyo (Frontend)</span>
+                        <span class="text-red-400">● IDLE</span>
+                    </div>
+                    <div class="text-[10px] opacity-50 mt-1">TOTAL TOKENS: 1,002,619</div>
+                </div>
+
+                <!-- Rio -->
+                <div class="bg-black/50 p-2 border-l-2 border-green-500 opacity-60">
+                    <div class="flex justify-between text-xs">
+                        <span class="font-bold">Rio (Backend)</span>
+                        <span class="text-green-400">● IDLE</span>
+                    </div>
+                    <div class="text-[10px] opacity-50 mt-1">TOTAL TOKENS: 543,644</div>
+                </div>
+
+                <!-- Nairobi -->
+                <div class="bg-black/50 p-2 border-l-2 border-pink-500 opacity-60">
+                    <div class="flex justify-between text-xs">
+                        <span class="font-bold">Nairobi (Designer)</span>
+                        <span class="text-pink-400">● IDLE</span>
+                    </div>
+                    <div class="text-[10px] opacity-50 mt-1">TOTAL TOKENS: 176,638</div>
+                </div>
+
+                <!-- Helsinki -->
+                <div class="bg-black/50 p-2 border-l-2 border-gray-500 opacity-40">
+                    <div class="flex justify-between text-xs">
+                        <span class="font-bold">Helsinki (QA)</span>
+                        <span class="text-gray-400">● OFFLINE</span>
+                    </div>
+                    <div class="text-[10px] opacity-50 mt-1">TOTAL TOKENS: 0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Middle Column: Mission Control Board -->
+        <div class="w-1/2 flex flex-col gap-2 neon-pink-border p-2 glass-panel">
+            <h2 class="text-sm neon-pink-text mb-2 border-b border-pink-900 pb-1">MISSION CONTROL BOARD</h2>
+            
+            <div class="flex h-full gap-2">
+                <!-- Column: In Progress -->
+                <div class="w-1/3 border border-pink-900/50 bg-black/30 flex flex-col">
+                    <div class="text-xs text-center bg-pink-900/20 py-1 text-pink-300">進行中 (ACTIVE)</div>
+                    <div class="p-2 flex flex-col gap-2 flex-1 justify-center items-center opacity-30">
+                        <div class="text-[10px] text-pink-500">NO ACTIVE MISSIONS</div>
+                    </div>
+                </div>
+
+                <!-- Column: Waiting -->
+                <div class="w-1/3 border border-pink-900/50 bg-black/30 flex flex-col">
+                    <div class="text-xs text-center bg-pink-900/20 py-1 text-pink-300">等待中 (WAITING)</div>
+                    <div class="p-2 flex flex-col gap-2 flex-1 justify-center items-center opacity-30">
+                         <div class="text-[10px] text-gray-500">QUEUE EMPTY</div>
+                    </div>
+                </div>
+
+                <!-- Column: Completed -->
+                <div class="w-1/3 border border-pink-900/50 bg-black/30 flex flex-col">
+                    <div class="text-xs text-center bg-pink-900/20 py-1 text-pink-300">已完成 (DONE)</div>
+                    <div class="p-2 flex flex-col gap-2 opacity-50">
+                        <!-- History cleared -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Live Feed -->
+        <div class="w-1/4 flex flex-col gap-2 neon-border p-2 glass-panel">
+            <div class="flex justify-between items-center mb-2 border-b border-green-900 pb-1">
+                <h2 class="text-sm neon-text">LIVE FEED</h2>
+                <span class="text-[10px] animate-pulse">● REC</span>
+            </div>
+            
+            <div class="flex-1 overflow-hidden relative bg-black/80 font-mono text-[10px] p-2 code-rain" id="log-container">
+                <div class="mb-2"><span class="text-gray-500">[SYSTEM]</span> <span class="text-green-400">All tasks cleared by command.</span></div>
+                <div class="mb-2"><span class="text-gray-500">[SYSTEM]</span> <span class="text-blue-400">Squad status: IDLE.</span></div>
+                <div class="mb-2"><span class="text-gray-500">[SYSTEM]</span> <span class="text-green-400">Waiting for new directives...</span></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('clock').innerText = 'SYSTEM TIME: ' + now.toLocaleTimeString('en-US', { hour12: false });
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Simulate scrolling logs - idle chatter
+        const logs = [
+            "<span class='text-gray-500'>[TIME]</span> <span class='text-blue-400'>[SYSTEM]</span> Monitoring network traffic...",
+            "<span class='text-gray-500'>[TIME]</span> <span class='text-yellow-400'>[SYSTEM]</span> Standby mode active.",
+            "<span class='text-gray-500'>[TIME]</span> <span class='text-green-400'>[SYSTEM]</span> CPU Load: 2%",
+            "<span class='text-gray-500'>[TIME]</span> <span class='text-gray-400'>[SYSTEM]</span> Ping: 12ms",
+        ];
+
+        const container = document.getElementById('log-container');
+
+        setInterval(() => {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('en-US', { hour12: false });
+            const randomLog = logs[Math.floor(Math.random() * logs.length)].replace("[TIME]", `[${timeStr}]`);
+            
+            const div = document.createElement('div');
+            div.className = "mb-2 animate-fade-in";
+            div.innerHTML = randomLog;
+            container.appendChild(div);
+            
+            if (container.children.length > 15) {
+                container.removeChild(container.firstChild);
+            }
+            container.scrollTop = container.scrollHeight;
+        }, 5000); // Slower updates for idle mode
+    </script>
+</body>
+</html>
